@@ -4,6 +4,9 @@
 #include "wifi_manager.h"
 #include "web_server.h"
 #include <LittleFS.h>
+#ifdef TMC2209_RX_PIN
+#include "tmc_driver.h"
+#endif
 
 void setup() {
     Serial.begin(115200);
@@ -19,6 +22,9 @@ void setup() {
     Serial.println("LittleFS mounted");
     
     // Инициализация мотора
+    #ifdef TMC2209_RX_PIN
+    tmcDriverInit();
+    #endif
     motorInit();
     
     // Инициализация Wi-Fi
