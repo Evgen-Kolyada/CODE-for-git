@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление UV засветкой</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #9aa9ee 0%, #a570da 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 400px;
+            width: 100%;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+        .status {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 5px 0;
+        }
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 20px;
+            font-size: 24px;
+            border: none;
+            border-radius: 10px;
+            background: #667eea;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        button:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+        button:active {
+            transform: scale(0.95);
+        }
+        button.stop {
+            background: #e74c3c;
+            grid-column: span 3;
+        }
+        .slider-group {
+            margin: 20px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+        input[type="range"] {
+            width: 100%;
+            margin: 10px 0;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        .value-display {
+            text-align: center;
+            font-weight: bold;
+            color: #667eea;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1> NEMA 17 Control</h1>
+        
+        <div class="status">
+            <div class="status-item">
+                <span>Позиция:</span>
+                <span id="position">0</span>
+            </div>
+            <div class="status-item">
+                <span>Скорость:</span>
+                <span id="speed">800</span> шагов/сек
+            </div>
+            <div class="status-item">
+                <span>Статус:</span>
+                <span id="running">Остановлен</span>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button onclick="sendCommand('backward')">◀</button>
+           <p> <button onclick="sendCommand('stop')" class="stop">⏹ STOP</button> </p>
+            <button onclick="sendCommand('forward')">▶</button>
+        </div>
+        
+        <div class="slider-group">
+            <label>Скорость: <span id="speedValue">800</span> шагов/сек</label>
+            <input type="range" id="speedSlider" min="100" max="3000" value="800" step="50">
+        </div>
+        
+        <div class="slider-group">
+            <label>Шаги:</label>
+            <input type="number" id="stepsInput" value="1000" min="1" max="100000">
+        </div>
+
+       <!-- кнопка остановки, расположена внизу
+        <div class="controls">
+            <button onclick="sendCommand('stop')" class="stop">⏹ STOP</button>
+        </div>
+        --> 
+
+    </div>
+
+    <script>
+        const ws = new WebSocket('ws://' + location.host + '/ws');
+        
+        ws.onopen = () => {
+            console.log('WebSocket connected');
+        };
+        
+        ws.onmessage = (event) => {
+            const data = JSON.parse(event.data);
+            document.getElementById('position').textContent = data.position;
+            document.getElementById('speed').textContent = data.speed;
+            document.getElementById('running').textContent = data.running ? 'Движется' : 'Остановлен';
+        };
+        
+        ws.onerror = (error) => {
+            console.error('WebSocket error:', error);
+        };
+        
+        function sendCommand(cmd) {
+            const speed = parseInt(document.getElementById('speedSlider').value);
+            const steps = parseInt(document.getElementById('stepsInput').value);
+            
+            ws.send(JSON.stringify({
+                cmd: cmd,
+                speed: speed,
+                steps: steps
+            }));
+        }
+        
+        document.getElementById('speedSlider').addEventListener('input', (e) => {
+            const value = e.target.value;
+            document.getElementById('speedValue').textContent = value;
+            
+            ws.send(JSON.stringify({
+                cmd: 'set_speed',
+                speed: parseInt(value)
+            }));
+        });
+    </script>
+</body>
+</html>
