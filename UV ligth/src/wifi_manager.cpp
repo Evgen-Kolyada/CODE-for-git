@@ -7,7 +7,7 @@ String ipAddress = "";
 void wifiInit() {
     Serial.println("Initializing Wi-Fi...");
     
-    if (WIFI_MODE_AP) {
+    if (USE_WIFI_AP_MODE) {
         // Режим точки доступа
         WiFi.mode(WIFI_AP);
         WiFi.softAP(WIFI_SSID, WIFI_PASSWORD);
@@ -41,7 +41,7 @@ String wifiGetIPAddress() {
 }
 
 bool wifiIsConnected() {
-    if (WIFI_MODE_AP) {
+    if (USE_WIFI_AP_MODE) {
         return WiFi.softAPgetStationNum() > 0 || true;  // AP всегда "подключен"
     } else {
         return WiFi.status() == WL_CONNECTED;

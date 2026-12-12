@@ -1,5 +1,7 @@
 #include "web_server.h"
 #include "motor_control.h"
+#include "config.h"
+#include <LittleFS.h>
 #include <ESPAsyncWebServer.h>
 #include <ArduinoJson.h>
 

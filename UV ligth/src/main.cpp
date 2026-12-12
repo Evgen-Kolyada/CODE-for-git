@@ -6,7 +6,7 @@
 #include <LittleFS.h>
 
 #ifdef TMC2209_RX_PIN
-#include "tmc_driver.h"
+//#include "tmc_driver.h"
 #endif
 
 void setup() {
@@ -24,7 +24,7 @@ void setup() {
     
     // Инициализация мотора
     #ifdef TMC2209_RX_PIN
-    tmcDriverInit();
+  //  tmcDriverInit();
     #endif
     motorInit();
     

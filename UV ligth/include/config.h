@@ -3,7 +3,7 @@
 // === Wi-Fi настройки ===
 #define WIFI_SSID "UV_Exposure_Unit"
 #define WIFI_PASSWORD "12345678"
-#define WIFI_MODE_AP true  // true = точка доступа, false = клиент роутера
+#define USE_WIFI_AP_MODE true  // true = точка доступа, false = клиент роутера
 
 // === Пины для UART под драйвер TMC2209 ===
 #define TMC2209_RX_PIN    16  // ESP32 RX → TMC2209 TX
