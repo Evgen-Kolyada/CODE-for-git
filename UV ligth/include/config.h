@@ -10,15 +10,24 @@
 #define TMC2209_TX_PIN    17  // ESP32 TX → TMC2209 RX
 
 
-// === Пины мотора ===
-#define MOTOR_STEP_PIN    18
-#define MOTOR_DIR_PIN     19
-#define MOTOR_EN_PIN      21
+// === Пины мотора (ВЫБЕРИТЕ ОДНУ ОСЬ, к которой подключили мотор) ===
+// Вариант А: Ось X (Рекомендуется)
+#define MOTOR_STEP_PIN    12
+#define MOTOR_DIR_PIN     14
+#define MOTOR_EN_PIN      13
 
-// === Настройки мотора (по умолчанию) ===
-//#define STEPS_PER_REV     3200    // Микрошаги (обычно 16 или 32)
-//#define MAX_SPEED_HZ      5000    // Макс скорость, шагов/сек
-//#define ACCELERATION_HZ   1000    // Ускорение, шагов/сек²
+/* 
+// Вариант Б: Ось Y (Раскомментируйте, если подключили сюда)
+#define MOTOR_STEP_PIN    26
+#define MOTOR_DIR_PIN     25
+#define MOTOR_EN_PIN      27
+
+// Вариант В: Ось Z (Раскомментируйте, если подключили сюда)
+#define MOTOR_STEP_PIN    15
+#define MOTOR_DIR_PIN     2
+#define MOTOR_EN_PIN      19
+*/
+
 
 // === Настройки мотора 17HE15-1504S ===
 #define STEPS_PER_REV     3200    // 200 шагов × 16 микрошагов = 3200

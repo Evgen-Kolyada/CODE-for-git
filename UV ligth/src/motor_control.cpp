@@ -8,10 +8,11 @@ FastAccelStepper *stepper = NULL;
 uint32_t currentSpeed = DEFAULT_SPEED_HZ;
 
 void motorInit() {
-    Serial.println("Initializing motor 17HE15-1504S...");
+    Serial.println("Initializing motor on MKS TinyBee...");
     
     pinMode(MOTOR_EN_PIN, OUTPUT);
-    digitalWrite(MOTOR_EN_PIN, LOW);  // Enable driver
+    digitalWrite(MOTOR_EN_PIN, LOW);  // Включаем драйвер
+    delay(50);                        // Небольшая задержка для стабилизации TMC2209
     
     engine.init();
     stepper = engine.stepperConnectToPin(MOTOR_STEP_PIN);
@@ -23,22 +24,11 @@ void motorInit() {
         
         stepper->setSpeedInHz(currentSpeed);
         stepper->setAcceleration(ACCELERATION_HZ);
-       
-        // Настройки под 17HE15-1504S
-        stepper->setSpeedInHz(currentSpeed);
-        stepper->setAcceleration(ACCELERATION_HZ);
         
-        // Для плавности на малых скоростях
-        stepper->setDelayToDisable(50);  // мс
-        stepper->setDelayToEnable(50);   // мс
-
-        Serial.println("Motor initialized successfully");
-        Serial.printf("Max speed: %d Hz, Acceleration: %d Hz/s²\n",MAX_SPEED_HZ, ACCELERATION_HZ);
-    } 
-    else {
+        Serial.println("Motor initialized successfully on MKS TinyBee");
+    } else {
         Serial.println("ERROR: Failed to initialize motor!");
-
-         }
+    }
 }
 
 void motorMoveSteps(long steps, uint32_t speedHz) {
